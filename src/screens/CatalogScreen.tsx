@@ -1,19 +1,37 @@
 import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { Searchbar } from 'react-native-paper';
 import { FlashList } from '@shopify/flash-list';
-import { List } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import { useCatalog } from '../stores/StoreContext';
+import { ProductRow } from '../components/ProductRow';
 
 export const CatalogScreen = observer(function CatalogScreen() {
   const catalog = useCatalog();
 
   return (
-    <FlashList
-      data={catalog.products}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (
-        <List.Item title={item.name} description={`${item.category} · ${item.price} ₽`} />
-      )}
-    />
+    <View style={styles.container}>
+      <Searchbar
+        placeholder="Поиск товаров"
+        value={catalog.searchQuery}
+        onChangeText={catalog.setSearchQuery}
+        style={styles.search}
+      />
+      <FlashList
+        data={catalog.visibleProducts}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <ProductRow product={item} />}
+        keyboardShouldPersistTaps="handled"
+      />
+    </View>
   );
+});
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  search: {
+    margin: 8,
+  },
 });
