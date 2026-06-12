@@ -8,6 +8,9 @@ import { theme } from './src/theme';
 import { StoreProvider } from './src/stores/StoreContext';
 import { RootStackParamList } from './src/navigation/types';
 import { CatalogScreen } from './src/screens/CatalogScreen';
+import { CartScreen } from './src/screens/CartScreen';
+import { ConfirmScreen } from './src/screens/ConfirmScreen';
+import { CartHeaderButton } from './src/components/CartHeaderButton';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -21,7 +24,16 @@ export default function App() {
               <Stack.Screen
                 name="Catalog"
                 component={CatalogScreen}
-                options={{ title: 'Каталог' }}
+                options={{
+                  title: 'Каталог',
+                  headerRight: () => <CartHeaderButton />,
+                }}
+              />
+              <Stack.Screen name="Cart" component={CartScreen} options={{ title: 'Корзина' }} />
+              <Stack.Screen
+                name="Confirm"
+                component={ConfirmScreen}
+                options={{ title: 'Подтверждение' }}
               />
             </Stack.Navigator>
           </NavigationContainer>
