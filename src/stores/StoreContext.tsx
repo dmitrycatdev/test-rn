@@ -18,3 +18,4 @@ export function useStores(): RootStore {
 }
 
 export const useCatalog = () => useStores().catalog;
+export const useCart = () => useStores().cart;
