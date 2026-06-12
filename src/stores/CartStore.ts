@@ -62,6 +62,33 @@ export class CartStore {
     this.selectedOptionIds = [];
   }
 
+  toggleSelected(productId: string): void {
+    const item = this.findItem(productId);
+    if (item) {
+      item.selected = !item.selected;
+    }
+  }
+
+  selectAll(): void {
+    this.items.forEach((item) => {
+      item.selected = true;
+    });
+  }
+
+  deselectAll(): void {
+    this.items.forEach((item) => {
+      item.selected = false;
+    });
+  }
+
+  get selectedItems(): CartItem[] {
+    return this.items.filter((item) => item.selected);
+  }
+
+  get allSelected(): boolean {
+    return this.items.length > 0 && this.items.every((item) => item.selected);
+  }
+
   toggleOption(optionId: string): void {
     if (this.selectedOptionIds.includes(optionId)) {
       this.selectedOptionIds = this.selectedOptionIds.filter((id) => id !== optionId);
@@ -86,11 +113,22 @@ export class CartStore {
     return this.items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   }
 
+  get selectedCount(): number {
+    return this.selectedItems.reduce((sum, item) => sum + item.quantity, 0);
+  }
+
+  get selectedTotal(): number {
+    return this.selectedItems.reduce(
+      (sum, item) => sum + item.product.price * item.quantity,
+      0,
+    );
+  }
+
   get isEmpty(): boolean {
     return this.items.length === 0;
   }
 
   get canCheckout(): boolean {
-    return this.total >= this.minOrderSum;
+    return this.selectedItems.length > 0 && this.selectedTotal >= this.minOrderSum;
   }
 }

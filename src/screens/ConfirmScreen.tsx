@@ -12,7 +12,7 @@ export const ConfirmScreen = observer(function ConfirmScreen(_props: ScreenProps
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <List.Subheader>Товары</List.Subheader>
-        {cart.items.map((item) => (
+        {cart.selectedItems.map((item) => (
           <List.Item
             key={item.product.id}
             title={item.product.name}
@@ -40,7 +40,7 @@ export const ConfirmScreen = observer(function ConfirmScreen(_props: ScreenProps
       <Surface style={styles.footer} elevation={3}>
         <View style={styles.totalRow}>
           <Text variant="titleMedium">К оплате</Text>
-          <Text variant="titleLarge">{cart.total} ₽</Text>
+          <Text variant="titleLarge">{cart.selectedTotal} ₽</Text>
         </View>
         {/* Отправка заказа на бэкенд подключается вместе с CheckoutStore. */}
         <Button mode="contained" onPress={() => undefined} style={styles.confirmButton}>

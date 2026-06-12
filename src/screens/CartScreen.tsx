@@ -30,6 +30,12 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
+        <Checkbox.Item
+          label="Выбрать всё"
+          status={cart.allSelected ? 'checked' : 'unchecked'}
+          onPress={() => (cart.allSelected ? cart.deselectAll() : cart.selectAll())}
+        />
+        <Divider />
         {cart.items.map((item) => (
           <List.Item
             key={item.product.id}
@@ -38,6 +44,12 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
             description={`${item.product.price} ₽ × ${item.quantity} = ${
               item.product.price * item.quantity
             } ₽`}
+            left={() => (
+              <Checkbox
+                status={item.selected ? 'checked' : 'unchecked'}
+                onPress={() => cart.toggleSelected(item.product.id)}
+              />
+            )}
             right={() => (
               <View style={styles.itemActions}>
                 <QuantityStepper
@@ -65,12 +77,14 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
 
       <Surface style={styles.footer} elevation={3}>
         <View style={styles.totalRow}>
-          <Text variant="titleMedium">Итого</Text>
-          <Text variant="titleLarge">{cart.total} ₽</Text>
+          <Text variant="titleMedium">Итого ({cart.selectedCount})</Text>
+          <Text variant="titleLarge">{cart.selectedTotal} ₽</Text>
         </View>
         {!cart.canCheckout && (
           <Text variant="bodySmall" style={styles.warning}>
-            Минимальная сумма заказа — {cart.minOrderSum} ₽
+            {cart.selectedItems.length === 0
+              ? 'Выберите хотя бы один товар'
+              : `Минимальная сумма заказа — ${cart.minOrderSum} ₽`}
           </Text>
         )}
         <Button
