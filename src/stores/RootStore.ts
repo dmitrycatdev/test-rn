@@ -16,6 +16,6 @@ export class RootStore {
   }
 
   get isHydrated(): boolean {
-    return isHydrated(this.cart);
+    return isHydrated(this.cart) && isHydrated(this.analytics);
   }
 }

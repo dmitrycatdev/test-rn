@@ -12,6 +12,7 @@ import {
 import { observer } from 'mobx-react-lite';
 import { ORDER_OPTIONS } from '../data/options';
 import { QuantityStepper } from '../components/QuantityStepper';
+import { AnalyticsStatusBar } from '../components/AnalyticsStatusBar';
 import { ScreenProps } from '../navigation/types';
 import { useCart } from '../stores/StoreContext';
 
@@ -29,6 +30,7 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
 
   return (
     <View style={styles.container}>
+      <AnalyticsStatusBar />
       <ScrollView contentContainerStyle={styles.scroll}>
         <Checkbox.Item
           label="Выбрать всё"
