@@ -1,7 +1,11 @@
 import React, { createContext, useContext } from 'react';
 import { RootStore } from './RootStore';
+import { configurePersistence } from '../services/storage';
 
 const StoreContext = createContext<RootStore | null>(null);
+
+// сначала подключаем хранилище, иначе сторы не подтянут сохранённые данные
+configurePersistence();
 
 const rootStore = new RootStore();
 

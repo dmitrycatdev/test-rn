@@ -1,4 +1,5 @@
 import { makeAutoObservable } from 'mobx';
+import { makePersistable } from 'mobx-persist-store';
 import { CartItem, OrderOption, Product } from '../models/types';
 import { MIN_ORDER_SUM } from '../models/constants';
 import { ORDER_OPTIONS } from '../data/options';
@@ -10,6 +11,11 @@ export class CartStore {
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
+    // корзина и опции сохраняются между запусками
+    makePersistable(this, {
+      name: 'CartStore',
+      properties: ['items', 'selectedOptionIds'],
+    });
   }
 
   findItem(productId: string): CartItem | undefined {
