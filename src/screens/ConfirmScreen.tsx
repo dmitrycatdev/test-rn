@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Divider, Icon, List, Snackbar, Surface, Text } from 'react-native-paper';
+import {
+  Button,
+  Dialog,
+  Divider,
+  Icon,
+  List,
+  Portal,
+  Surface,
+  Text,
+} from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import { ScreenProps } from '../navigation/types';
+import { getOrderErrorMessage } from '../services/errorMessages';
 import { useCart, useCheckout } from '../stores/StoreContext';
 
 export const ConfirmScreen = observer(function ConfirmScreen({ navigation }: ScreenProps<'Confirm'>) {
   const cart = useCart();
   const checkout = useCheckout();
-  const [snackbar, setSnackbar] = useState<string | null>(null);
 
   if (checkout.status === 'success') {
     return (
@@ -32,12 +41,12 @@ export const ConfirmScreen = observer(function ConfirmScreen({ navigation }: Scr
     );
   }
 
-  const onConfirm = async () => {
-    const ok = await checkout.submit();
-    if (!ok && checkout.error) {
-      setSnackbar(checkout.error.message);
-    }
+  const onConfirm = () => {
+    void checkout.submit();
   };
+
+  const errorMessage =
+    checkout.status === 'error' ? getOrderErrorMessage(checkout.error) : null;
 
   return (
     <View style={styles.container}>
@@ -89,9 +98,26 @@ export const ConfirmScreen = observer(function ConfirmScreen({ navigation }: Scr
         </Button>
       </Surface>
 
-      <Snackbar visible={snackbar !== null} onDismiss={() => setSnackbar(null)} duration={4000}>
-        {snackbar}
-      </Snackbar>
+      <Portal>
+        <Dialog visible={errorMessage !== null} onDismiss={() => checkout.reset()}>
+          <Dialog.Icon icon="alert-circle-outline" />
+          <Dialog.Title>{errorMessage?.title}</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">{errorMessage?.description}</Text>
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={() => checkout.reset()}>Закрыть</Button>
+            <Button
+              onPress={() => {
+                checkout.reset();
+                onConfirm();
+              }}
+            >
+              Повторить
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
     </View>
   );
 });
