@@ -13,7 +13,7 @@ import { observer } from 'mobx-react-lite';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ORDER_OPTIONS } from '../data/options';
 import { QuantityStepper } from '../components/QuantityStepper';
-import { AnalyticsStatusBar } from '../components/AnalyticsStatusBar';
+// import { AnalyticsStatusBar } from '../components/AnalyticsStatusBar';
 import { ScreenProps } from '../navigation/types';
 import { useCart } from '../stores/StoreContext';
 
@@ -32,7 +32,7 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
 
   return (
     <View style={styles.container}>
-      <AnalyticsStatusBar />
+      {/* <AnalyticsStatusBar /> */}
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.topBar}>
           <Checkbox.Item
