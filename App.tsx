@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
-import { ActivityIndicator, PaperProvider } from 'react-native-paper';
+import { ActivityIndicator, IconButton, PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -12,6 +12,7 @@ import { RootStackParamList } from './src/navigation/types';
 import { CatalogScreen } from './src/screens/CatalogScreen';
 import { CartScreen } from './src/screens/CartScreen';
 import { ConfirmScreen } from './src/screens/ConfirmScreen';
+import { SettingsScreen } from './src/screens/SettingsScreen';
 import { CartHeaderButton } from './src/components/CartHeaderButton';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -33,16 +34,29 @@ const Navigation = observer(function Navigation() {
         <Stack.Screen
           name="Catalog"
           component={CatalogScreen}
-          options={{
+          options={({ navigation }) => ({
             title: 'Каталог',
-            headerRight: () => <CartHeaderButton />,
-          }}
+            headerRight: () => (
+              <View style={styles.headerActions}>
+                <IconButton
+                  icon="cog-outline"
+                  onPress={() => navigation.navigate('Settings')}
+                />
+                <CartHeaderButton />
+              </View>
+            ),
+          })}
         />
         <Stack.Screen name="Cart" component={CartScreen} options={{ title: 'Корзина' }} />
         <Stack.Screen
           name="Confirm"
           component={ConfirmScreen}
           options={{ title: 'Подтверждение' }}
+        />
+        <Stack.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{ title: 'Настройки' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
@@ -67,5 +81,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });

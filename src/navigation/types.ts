@@ -4,6 +4,7 @@ export type RootStackParamList = {
   Catalog: undefined;
   Cart: undefined;
   Confirm: undefined;
+  Settings: undefined;
 };
 
 export type ScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<
