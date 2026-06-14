@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Searchbar } from 'react-native-paper';
+import { Searchbar, Text } from 'react-native-paper';
 import { FlashList } from '@shopify/flash-list';
 import { observer } from 'mobx-react-lite';
 import { useCatalog } from '../stores/StoreContext';
@@ -24,6 +24,11 @@ export const CatalogScreen = observer(function CatalogScreen() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <ProductRow product={item} />}
         keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Text variant="bodyLarge">Ничего не найдено</Text>
+          </View>
+        }
       />
     </View>
   );
@@ -35,5 +40,9 @@ const styles = StyleSheet.create({
   },
   search: {
     margin: 8,
+  },
+  empty: {
+    alignItems: 'center',
+    paddingVertical: 48,
   },
 });

@@ -11,6 +11,7 @@ import {
   Text,
 } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenProps } from '../navigation/types';
 import { getOrderErrorMessage } from '../services/errorMessages';
 import { useCart, useCheckout } from '../stores/StoreContext';
@@ -18,6 +19,7 @@ import { useCart, useCheckout } from '../stores/StoreContext';
 export const ConfirmScreen = observer(function ConfirmScreen({ navigation }: ScreenProps<'Confirm'>) {
   const cart = useCart();
   const checkout = useCheckout();
+  const insets = useSafeAreaInsets();
 
   if (checkout.status === 'success') {
     return (
@@ -77,7 +79,7 @@ export const ConfirmScreen = observer(function ConfirmScreen({ navigation }: Scr
         )}
       </ScrollView>
 
-      <Surface style={styles.footer} elevation={3}>
+      <Surface style={[styles.footer, { paddingBottom: insets.bottom + 16 }]} elevation={3}>
         <View style={styles.totalRow}>
           <Text variant="titleMedium">К оплате</Text>
           <Text variant="titleLarge">{cart.selectedTotal} ₽</Text>

@@ -10,6 +10,7 @@ import {
   Text,
 } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ORDER_OPTIONS } from '../data/options';
 import { QuantityStepper } from '../components/QuantityStepper';
 import { AnalyticsStatusBar } from '../components/AnalyticsStatusBar';
@@ -18,6 +19,7 @@ import { useCart } from '../stores/StoreContext';
 
 export const CartScreen = observer(function CartScreen({ navigation }: ScreenProps<'Cart'>) {
   const cart = useCart();
+  const insets = useSafeAreaInsets();
 
   if (cart.isEmpty) {
     return (
@@ -32,11 +34,17 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
     <View style={styles.container}>
       <AnalyticsStatusBar />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Checkbox.Item
-          label="Выбрать всё"
-          status={cart.allSelected ? 'checked' : 'unchecked'}
-          onPress={() => (cart.allSelected ? cart.deselectAll() : cart.selectAll())}
-        />
+        <View style={styles.topBar}>
+          <Checkbox.Item
+            style={styles.selectAll}
+            label="Выбрать всё"
+            status={cart.allSelected ? 'checked' : 'unchecked'}
+            onPress={() => (cart.allSelected ? cart.deselectAll() : cart.selectAll())}
+          />
+          <Button compact onPress={() => cart.clear()}>
+            Очистить
+          </Button>
+        </View>
         <Divider />
         {cart.items.map((item) => (
           <List.Item
@@ -77,7 +85,7 @@ export const CartScreen = observer(function CartScreen({ navigation }: ScreenPro
         ))}
       </ScrollView>
 
-      <Surface style={styles.footer} elevation={3}>
+      <Surface style={[styles.footer, { paddingBottom: insets.bottom + 16 }]} elevation={3}>
         <View style={styles.totalRow}>
           <Text variant="titleMedium">Итого ({cart.selectedCount})</Text>
           <Text variant="titleLarge">{cart.selectedTotal} ₽</Text>
@@ -118,6 +126,13 @@ const styles = StyleSheet.create({
   itemActions: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  selectAll: {
+    flex: 1,
   },
   divider: {
     marginVertical: 8,
