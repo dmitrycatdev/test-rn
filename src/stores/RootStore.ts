@@ -3,6 +3,7 @@ import { CatalogStore } from './CatalogStore';
 import { CartStore } from './CartStore';
 import { AnalyticsStore } from './AnalyticsStore';
 import { SettingsStore } from './SettingsStore';
+import { CheckoutStore } from './CheckoutStore';
 import { createAnalyticsProviders } from '../services/analytics';
 import { Backend } from '../services/backend';
 
@@ -12,6 +13,7 @@ export class RootStore {
   readonly cart: CartStore;
   readonly analytics: AnalyticsStore;
   readonly backend: Backend;
+  readonly checkout: CheckoutStore;
 
   constructor() {
     this.settings = new SettingsStore();
@@ -28,6 +30,7 @@ export class RootStore {
     this.backend = new Backend({
       shouldSimulateError: () => this.settings.simulateOrderErrors,
     });
+    this.checkout = new CheckoutStore(this.cart, this.backend);
   }
 
   get isHydrated(): boolean {

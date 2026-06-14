@@ -63,6 +63,10 @@ export class CartStore {
     this.items = this.items.filter((item) => item.product.id !== productId);
   }
 
+  removeSelected(): void {
+    this.items = this.items.filter((item) => !item.selected);
+  }
+
   clear(): void {
     this.items = [];
     this.selectedOptionIds = [];
